@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>달빛 주기수첩 — 생리·컨디션·무드 다이어리 | 단단콩</title>
+<meta name="description" content="마지막 생리 시작일만 넣으면 다음 생리 예정일·배란일·가임기·PMS 구간을 달력에 자동으로. 오늘의 컨디션·증상·무드를 원터치로 남기고, 1080 리포트 카드로 저장해요. 광고 없음·회원가입 없음·기록은 내 폰에만.">
+<meta name="keywords" content="생리 기록,생리 달력,생리 예정일,배란일 계산,가임기 계산,생리 주기,생리 앱,PMS,생리통 기록,컨디션 기록,무드 트래커,주기 리포트">
+<meta name="author" content="단단콩">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://dandankong95.github.io/dandan-cycle/">
+
+<!-- 공유 미리보기 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="달빛 주기수첩">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="달빛 주기수첩 — 내 몸의 리듬을 조용히 기록해요">
+<meta property="og:description" content="생리 예정일·배란·가임기·PMS 자동 계산. 컨디션·증상·무드 원터치 기록과 1080 리포트 카드. 광고 없음, 기록은 내 폰에만.">
+<meta property="og:url" content="https://dandankong95.github.io/dandan-cycle/">
+<meta property="og:image" content="https://dandankong95.github.io/dandan-cycle/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="달빛 주기수첩 — 생리·컨디션·무드 다이어리">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="달빛 주기수첩 — 생리·컨디션·무드 다이어리">
+<meta name="twitter:description" content="생리 예정일·배란·가임기·PMS 자동 계산. 컨디션·증상·무드 기록, 1080 리포트 카드.">
+<meta name="twitter:image" content="https://dandankong95.github.io/dandan-cycle/og.png">
+
+<meta name="theme-color" content="#FFF7F3">
+<meta name="color-scheme" content="light">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="달빛 주기수첩">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+
+<!-- 네이버 서치어드바이저 인증 코드를 여기에 넣습니다
+<meta name="naver-site-verification" content="">
+-->
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "달빛 주기수첩 — 생리·컨디션·무드 다이어리",
+  "url": "https://dandankong95.github.io/dandan-cycle/",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko",
+  "description": "생리 예정일·배란일·가임기·PMS를 달력에 자동 표시하고 컨디션·증상·무드를 기록하는 무료 웹앱. 기록은 기기 안에만 저장됩니다.",
+  "author": { "@type": "Person", "name": "단단콩" },
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+}
+</script>
+
+<style>
+:root{
+  --cream:#FFF7F3;
+  --paper:#FFFFFF;
+  --rose-1:#FFECF0;
+  --rose-2:#FFD7E0;
+  --rose:#F0798C;
+  --rose-d:#D2687C;
+  --lav-1:#F3EDFF;
+  --lav:#A98BE8;
+  --lav-d:#7B5CC4;
+  --mint-1:#E7F6F0;
+  --mint:#4FAE8B;
+  --amber:#D99A4E;
+  --plum:#4A3350;
+  --ink:#59455A;
+  --ink2:#7C6780;
+  --sub:#9C8B9F;
+  --faint:#CBBCCE;
+  --line:rgba(74,51,80,.10);
+  --line2:rgba(74,51,80,.18);
+  --shadow:0 14px 34px rgba(150,92,120,.10);
+  --shadow-s:0 6px 16px rgba(150,92,120,.08);
+  --r:24px;
+  --nav-h:64px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--cream);
+  color:var(--ink);
+  font-family:'Gowun Dodum',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  font-size:15px;line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:calc(var(--nav-h) + 20px + env(safe-area-inset-bottom));
+  overflow-x:hidden;
+  word-break:keep-all;
+}
+body:before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(600px 400px at 6% -6%, rgba(255,180,198,.40), rgba(255,180,198,0) 62%),
+    radial-gradient(540px 420px at 102% 2%, rgba(196,175,255,.32), rgba(196,175,255,0) 64%),
+    radial-gradient(620px 520px at 50% 108%, rgba(255,205,180,.28), rgba(255,205,180,0) 66%),
+    var(--cream);
+}
+.serif{font-family:'Gowun Batang',serif}
+.wrap{max-width:520px;margin:0 auto;padding:0 16px}
+
+/* ── 상단 ── */
+.top{display:flex;align-items:center;justify-content:space-between;padding:16px 2px 6px;gap:8px}
+.brand{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--sub);letter-spacing:.02em}
+.brand b{color:var(--plum);font-weight:400}
+.brand .hd{width:9px;height:9px;border-radius:50%;background:var(--rose);box-shadow:0 0 0 3px rgba(240,121,140,.20);display:inline-block;flex:0 0 auto}
+.top-actions{display:flex;gap:6px}
+.tbtn{
+  border:1px solid var(--line);background:rgba(255,255,255,.78);color:var(--ink2);
+  font-family:inherit;font-size:11.5px;padding:6px 11px;border-radius:999px;cursor:pointer;
+  display:none;align-items:center;gap:4px;backdrop-filter:blur(6px);
+}
+.tbtn.show{display:inline-flex}
+.tbtn:active{transform:scale(.97)}
+
+/* ── 카드 공통 ── */
+.card{
+  background:rgba(255,255,255,.82);
+  border:1px solid rgba(255,255,255,.9);
+  border-radius:var(--r);
+  box-shadow:var(--shadow);
+  padding:18px 18px 16px;
+  margin:0 0 14px;
+  backdrop-filter:blur(8px);
+}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px}
+.card-h h2{margin:0;font-size:15.5px;font-weight:400;color:var(--plum);letter-spacing:-.01em}
+.card-h .hint{font-size:11.5px;color:var(--sub)}
+.eyebrow{font-size:12px;color:var(--sub);letter-spacing:.04em;margin:2px 0 6px}
+h1.hero-t{font-size:24px;line-height:1.42;margin:0 0 12px;color:var(--plum);font-weight:700;letter-spacing:-.02em}
+
+/* ── 오늘 카드 ── */
+#hero{margin:2px 0 14px}
+.today{
+  position:relative;overflow:hidden;
+  border-radius:28px;padding:22px 20px 20px;
+  background:linear-gradient(150deg,#FFF9F6 0%,#FFEDF1 46%,#F4EDFF 100%);
+  border:1px solid rgba(255,255,255,.9);
+  box-shadow:var(--shadow);
+}
+.today:after{
+  content:"";position:absolute;right:-52px;top:-56px;width:184px;height:184px;border-radius:50%;
+  background:radial-gradient(circle at 34% 32%, rgba(255,255,255,.95), rgba(255,255,255,0) 66%);
+  pointer-events:none;
+}
+.today .phase-chip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.86);border:1px solid var(--line);color:var(--ink2)}
+.today .dday{display:flex;align-items:flex-end;gap:10px;margin:10px 0 2px;position:relative;z-index:1}
+.today .dday b{font-family:'Gowun Batang',serif;font-size:46px;line-height:1;color:var(--rose-d);letter-spacing:-.02em}
+.today .dday b.sm{font-size:30px}
+.today .dday span{font-size:12.5px;color:var(--ink2);padding-bottom:7px}
+.today .line{font-size:13px;color:var(--ink2);margin:8px 0 0;position:relative;z-index:1}
+.today .mini{display:flex;gap:8px;margin-top:14px;position:relative;z-index:1;flex-wrap:wrap}
+.today .mini .m{
+  flex:1 1 30%;min-width:96px;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.9);
+  border-radius:16px;padding:9px 10px;text-align:center;
+}
+.today .mini .m em{display:block;font-style:normal;font-size:10.5px;color:var(--sub);letter-spacing:.02em}
+.today .mini .m b{display:block;font-size:13.5px;color:var(--plum);font-weight:400;margin-top:1px}
+.today .mini .m b.rose{color:var(--rose-d)}
+.today .mini .m b.mint{color:var(--mint)}
+.today .mini .m b.lav{color:var(--lav-d)}
+
+/* ── 버튼 ── */
+.btn{
+  font-family:inherit;font-size:14px;border-radius:14px;padding:12px 16px;cursor:pointer;
+  border:1px solid transparent;transition:transform .12s ease, box-shadow .2s ease;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;
+}
+.btn:active{transform:scale(.985)}
+.btn.main{background:linear-gradient(135deg,#F98CA0,#E8708A);color:#fff;box-shadow:0 8px 18px rgba(232,112,138,.28)}
+.btn.soft{background:var(--rose-1);color:var(--rose-d);border-color:rgba(240,121,140,.22)}
+.btn.ghost{background:rgba(255,255,255,.8);color:var(--ink2);border-color:var(--line)}
+.btn.sm{font-size:12.5px;padding:9px 12px;border-radius:12px;width:auto}
+.btn:disabled{opacity:.55;cursor:default}
+
+/* ── 달력 ── */
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.cal-head h2{
+  margin:0;font-family:'Gowun Batang',serif;font-size:17px;font-weight:700;color:var(--plum);letter-spacing:.01em;
+}
+.cal-head button{
+  width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.85);
+  color:var(--ink2);font-size:16px;line-height:1;cursor:pointer;display:grid;place-items:center;
+}
+.cal-head button:active{background:var(--rose-1)}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);margin:8px 0 4px}
+.wk span{text-align:center;font-size:11px;color:var(--sub);letter-spacing:.02em;padding:2px 0}
+.wk span:first-child{color:#D9879B}
+.wk span:last-child{color:#9C86C9}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px 0}
+.day{
+  position:relative;border:0;background:none;font-family:inherit;cursor:pointer;
+  aspect-ratio:1/1.06;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:0;color:var(--ink);font-size:13.5px;border-radius:14px;
+}
+.day i{
+  font-style:normal;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+  position:relative;z-index:1;transition:background .15s ease, color .15s ease;
+}
+.day .dot{width:5px;height:5px;border-radius:50%;margin-top:3px;background:transparent}
+.day.out{color:#D8CBD9;pointer-events:none}
+.day.out .dot{background:transparent!important}
+.day.is-today i{box-shadow:0 0 0 2px rgba(240,121,140,.45)}
+.day.period i{background:linear-gradient(140deg,#F98CA0,#E8708A);color:#fff}
+.day.period.pred i{background:transparent;border:1.5px dashed rgba(240,121,140,.75);color:#C9556B}
+.day.ovu i{background:#FBEEDA;color:#B77A2C;font-weight:400;box-shadow:inset 0 0 0 1.5px rgba(217,154,78,.6)}
+.day.fert .dot{background:#8FCFB7}
+.day.pms .dot{background:#B79BF0}
+.day.period .dot{background:transparent}
+.day.pms i{background:rgba(243,237,255,.9)}
+.day.fert i{background:rgba(231,246,240,.9)}
+.day.sel i{background:var(--plum)!important;color:#fff!important;box-shadow:0 0 0 2.5px rgba(74,51,80,.3)}
+.day.sel .dot{background:#fff!important}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin:12px 0 2px;font-size:11px;color:var(--ink2)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend b{width:9px;height:9px;border-radius:50%;display:inline-block}
+.legend .l-p{background:linear-gradient(140deg,#F98CA0,#E8708A)}
+.legend .l-pp{border:1.5px dashed rgba(240,121,140,.8)}
+.legend .l-o{background:#FBEEDA;box-shadow:inset 0 0 0 1.5px rgba(217,154,78,.6)}
+.legend .l-f{background:#8FCFB7}
+.legend .l-m{background:#B79BF0}
+
+/* 날짜 상세 */
+.dd{margin-top:12px;border-top:1px dashed var(--line2);padding-top:12px}
+.dd-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13.5px;color:var(--plum)}
+.dd-head .tag{font-size:11px;padding:3px 9px;border-radius:999px;background:var(--rose-1);color:var(--rose-d)}
+.dd-head .tag.mint{background:var(--mint-1);color:#3C8E71}
+.dd-head .tag.lav{background:var(--lav-1);color:var(--lav-d)}
+.dd-head .tag.amber{background:#FBEEDA;color:#A9702A}
+.dd-body{font-size:12.5px;color:var(--ink2);margin:7px 0 10px;min-height:20px}
+.dd-body .none{color:var(--sub)}
+.dd-actions{display:flex;gap:8px}
+.dd-actions .btn{width:auto;flex:1}
+
+/* ── 기록 ── */
+.date-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.date-nav .d{font-family:'Gowun Batang',serif;font-size:17px;color:var(--plum);font-weight:700}
+.date-nav button{
+  width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink2);
+  font-size:15px;cursor:pointer;display:grid;place-items:center;
+}
+.date-nav button:disabled{opacity:.35}
+.label{font-size:12.5px;color:var(--ink2);margin:14px 0 8px;display:flex;align-items:center;gap:6px}
+.label b{font-weight:400;color:var(--plum)}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{
+  font-family:inherit;font-size:12.5px;padding:8px 13px;border-radius:999px;cursor:pointer;
+  background:rgba(255,255,255,.9);border:1px solid var(--line);color:var(--ink2);
+  transition:all .14s ease;line-height:1.2;
+}
+.chip:active{transform:scale(.97)}
+.chip.on{background:var(--rose-2);border-color:rgba(240,121,140,.55);color:#B84A63}
+.chip.on.mint{background:#D8F1E7;border-color:rgba(79,174,139,.45);color:#2F7C61}
+.chip.on.lav{background:#E7DEFF;border-color:rgba(169,139,232,.55);color:#6B4CB0}
+.cond{display:flex;gap:8px}
+.cond .chip{flex:1;text-align:center;padding:11px 6px;font-size:13px}
+.cond .chip .em{display:block;font-size:18px;margin-bottom:1px}
+textarea#logMemo{
+  width:100%;font-family:inherit;font-size:13.5px;color:var(--ink);line-height:1.6;
+  border:1px solid var(--line);background:rgba(255,255,255,.9);border-radius:16px;
+  padding:12px 13px;resize:none;height:74px;outline:none;
+}
+textarea#logMemo::placeholder{color:var(--faint)}
+textarea#logMemo:focus{border-color:rgba(240,121,140,.5);box-shadow:0 0 0 3px rgba(240,121,140,.09)}
+.save-note{font-size:11.5px;color:var(--sub);text-align:center;margin-top:10px;min-height:16px}
+.recent{margin-top:2px}
+.recent-item{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:12.5px;color:var(--ink2)}
+.recent-item:last-child{border-bottom:0}
+.recent-item .dt{color:var(--plum);flex:0 0 62px;font-size:12px}
+.recent-item .tx{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ── 리포트 ── */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:rgba(255,255,255,.8);border:1px solid var(--line);border-radius:18px;padding:12px 8px;text-align:center}
+.stat em{font-style:normal;display:block;font-size:10.5px;color:var(--sub);letter-spacing:.02em}
+.stat b{display:block;font-family:'Gowun Batang',serif;font-size:21px;color:var(--plum);margin-top:2px;line-height:1.25}
+.stat b small{font-size:11px;color:var(--ink2);font-family:'Gowun Dodum',sans-serif}
+.stat .n{font-size:10.5px;color:var(--sub)}
+.bars{display:grid;gap:8px;margin-top:4px}
+.bar-row{display:grid;grid-template-columns:74px 1fr 30px;align-items:center;gap:8px;font-size:12px;color:var(--ink2)}
+.bar{height:9px;border-radius:999px;background:rgba(74,51,80,.07);overflow:hidden}
+.bar>i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#FBA9B8,#EF7C93)}
+.bar-row:nth-child(2) .bar>i{background:linear-gradient(90deg,#C9BDF2,#A98BE8)}
+.bar-row:nth-child(3) .bar>i{background:linear-gradient(90deg,#BFD9E8,#93B8CF)}
+.bar-row .c{text-align:right;color:var(--sub);font-size:11px}
+.tops{display:flex;flex-wrap:wrap;gap:6px}
+.tops .t{font-size:12px;padding:6px 11px;border-radius:999px;background:var(--lav-1);color:var(--lav-d)}
+.tops .t.rose{background:var(--rose-1);color:var(--rose-d)}
+.cycles{display:grid;gap:6px;font-size:12.5px;color:var(--ink2)}
+.cycles .c{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding-bottom:5px}
+.cycles .c:last-child{border:0}
+.cycles .c b{font-weight:400;color:var(--plum)}
+.empty{font-size:12.5px;color:var(--sub);text-align:center;padding:10px 0}
+.card-mode{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 12px}
+.switch{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:12.5px;color:var(--ink2)}
+.switch input{position:absolute;opacity:0;pointer-events:none}
+.switch .tr{width:40px;height:23px;border-radius:999px;background:#E6DDE7;position:relative;transition:background .2s}
+.switch .tr:after{content:"";position:absolute;left:3px;top:3px;width:17px;height:17px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.18);transition:transform .2s}
+.switch input:checked + .tr{background:var(--rose)}
+.switch input:checked + .tr:after{transform:translateX(17px)}
+.preview-wrap{position:relative;border-radius:18px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-s)}
+.preview-wrap img{display:block;width:100%;height:auto}
+.card-actions{display:flex;gap:8px;margin-top:10px}
+.card-actions .btn{flex:1}
+
+/* ── 설정 ── */
+.field{margin-bottom:14px}
+.field label{display:block;font-size:12.5px;color:var(--ink2);margin-bottom:6px}
+.field .row{display:flex;align-items:center;gap:8px}
+.field input[type=date]{
+  flex:1;font-family:inherit;font-size:14px;color:var(--ink);border:1px solid var(--line);
+  background:rgba(255,255,255,.92);border-radius:14px;padding:11px 12px;outline:none;min-width:0;
+}
+.field input[type=date]:focus{border-color:rgba(240,121,140,.5)}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper button{
+  width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink2);
+  font-size:17px;cursor:pointer;line-height:1;
+}
+.stepper .val{font-family:'Gowun Batang',serif;font-size:19px;color:var(--plum);min-width:64px;text-align:center}
+.stepper .val small{font-size:11px;color:var(--sub);font-family:'Gowun Dodum',sans-serif;margin-left:2px}
+.fine{font-size:11.5px;color:var(--sub);line-height:1.6;margin:2px 0 0}
+.note-box{background:rgba(243,237,255,.6);border:1px solid rgba(169,139,232,.18);border-radius:16px;padding:12px 13px;font-size:12px;color:#6E5C86;line-height:1.62}
+.note-box b{font-weight:400;color:var(--lav-d)}
+.danger{color:#B85C6E;background:#FFF3F5;border-color:rgba(232,112,138,.22)}
+.row2{display:flex;gap:8px}
+.row2 .btn{flex:1}
+
+/* ── 단단콩 링크 ── */
+.shop{margin:6px 0 8px}
+.shop h3{font-size:12.5px;color:var(--sub);font-weight:400;margin:0 2px 8px;letter-spacing:.02em}
+.shop a{
+  display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit;
+  background:rgba(255,255,255,.8);border:1px solid var(--line);border-radius:18px;
+  padding:12px 13px;margin-bottom:8px;box-shadow:var(--shadow-s);
+}
+.shop a:active{transform:scale(.99)}
+.shop a .ic{
+  width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:18px;
+  background:var(--rose-1);flex:0 0 auto;
+}
+.shop a:nth-of-type(2) .ic{background:var(--lav-1)}
+.shop a:nth-of-type(3) .ic{background:var(--mint-1)}
+.shop a .tt{flex:1;min-width:0}
+.shop a .tt b{display:block;font-weight:400;font-size:13px;color:var(--plum)}
+.shop a .tt em{display:block;font-style:normal;font-size:11.5px;color:var(--sub);margin-top:1px}
+.shop a .ar{color:var(--faint);font-size:14px}
+
+/* ── 하단탭 ── */
+.nav{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;
+  height:calc(var(--nav-h) + env(safe-area-inset-bottom));
+  padding-bottom:env(safe-area-inset-bottom);
+  display:grid;grid-template-columns:repeat(4,1fr);
+  background:rgba(255,252,250,.93);backdrop-filter:blur(14px);
+  border-top:1px solid rgba(74,51,80,.08);
+}
+.nav button{
+  border:0;background:none;font-family:inherit;font-size:10.5px;color:var(--sub);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;padding:0;
+}
+.nav button .i{font-size:19px;line-height:1;filter:grayscale(.35);opacity:.72}
+.nav button.on{color:var(--rose-d)}
+.nav button.on .i{filter:none;opacity:1;transform:translateY(-1px)}
+
+/* ── 토스트 ── */
+#toast{
+  position:fixed;left:50%;bottom:calc(var(--nav-h) + 22px + env(safe-area-inset-bottom));
+  transform:translate(-50%,14px);opacity:0;pointer-events:none;z-index:60;
+  background:rgba(74,51,80,.93);color:#fff;font-size:12.5px;padding:10px 16px;border-radius:999px;
+  box-shadow:0 10px 24px rgba(74,51,80,.24);transition:opacity .22s ease, transform .22s ease;
+  max-width:84vw;text-align:center;
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ── 탭 전환 ── */
+.tab{display:none;animation:fade .22s ease}
+.tab.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.foot{font-size:11px;color:var(--sub);text-align:center;line-height:1.7;padding:6px 8px 2px}
+.foot b{font-weight:400;color:var(--ink2)}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><span class="hd"></span><b>단단콩</b> · 달빛 주기수첩</div>
+    <div class="top-actions">
+      <button class="tbtn" id="installBtn" type="button">📲 앱으로 설치</button>
+      <button class="tbtn show" id="shareAppBtn" type="button">🔗 링크 복사</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ───────── 달력 ───────── -->
+    <section class="tab on" id="tab-cal">
+      <div id="hero"></div>
+
+      <div class="card hide" id="setupCard">
+        <div class="card-h"><h2>먼저, 마지막 생리 시작일을 알려줘요</h2></div>
+        <div class="field">
+          <label for="setupStart">마지막 생리를 시작한 날</label>
+          <div class="row"><input type="date" id="setupStart"></div>
+        </div>
+        <div class="field">
+          <label>평균 주기</label>
+          <div class="stepper">
+            <button type="button" data-step="cycle" data-dir="-1">−</button>
+            <span class="val" id="setupCycleV">28<small>일</small></span>
+            <button type="button" data-step="cycle" data-dir="1">＋</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>생리 기간</label>
+          <div class="stepper">
+            <button type="button" data-step="period" data-dir="-1">−</button>
+            <span class="val" id="setupPeriodV">5<small>일</small></span>
+            <button type="button" data-step="period" data-dir="1">＋</button>
+          </div>
+        </div>
+        <button class="btn main" id="setupSave" type="button">시작하기</button>
+        <p class="fine" style="text-align:center;margin-top:8px">기록은 이 폰에만 저장되고, 어디에도 보내지 않아요.</p>
+      </div>
+
+      <div class="card">
+        <div class="cal-head">
+          <button id="prevM" type="button" aria-label="이전 달">‹</button>
+          <h2 id="monthLabel">2026년 12월</h2>
+          <button id="nextM" type="button" aria-label="다음 달">›</button>
+        </div>
+        <div class="wk"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+        <div class="grid" id="calGrid"></div>
+        <div class="legend">
+          <span><b class="l-p"></b>생리</span>
+          <span><b class="l-pp"></b>생리 예정</span>
+          <span><b class="l-o"></b>배란일</span>
+          <span><b class="l-f"></b>가임기</span>
+          <span><b class="l-m"></b>PMS</span>
+        </div>
+        <div class="dd" id="dayDetail"></div>
+      </div>
+
+      <button class="btn soft" id="quickPeriod" type="button" style="margin-bottom:16px">🌙 오늘 생리 시작했어요</button>
+
+      <section class="shop">
+        <h3>달빛 한 스푼 · 단단콩이 만든 것들</h3>
+        <a href="https://blog.naver.com/dandan_beauty" target="_blank" rel="noopener">
+          <span class="ic">🌙</span>
+          <span class="tt"><b>달빛 파우치</b><em>건조한 날의 스킨케어 루틴 읽으러 가기</em></span>
+          <span class="ar">›</span>
+        </a>
+        <a href="https://www.latpeed.com/products/WmxTd" target="_blank" rel="noopener">
+          <span class="ic">📔</span>
+          <span class="tt"><b>2027 만년형 가계부·플래너 7종 풀세트</b><em>5,000원 · 오늘부터 바로 쓰는 PDF</em></span>
+          <span class="ar">›</span>
+        </a>
+        <a href="https://marpple.shop/kr/dandankong_shop" target="_blank" rel="noopener">
+          <span class="ic">🎁</span>
+          <span class="tt"><b>단단콩의취향공방</b><em>마플샵에서 만나는 작은 굿즈들</em></span>
+          <span class="ar">›</span>
+        </a>
+      </section>
+    </section>
+
+    <!-- ───────── 기록 ───────── -->
+    <section class="tab" id="tab-log">
+      <div class="card">
+        <div class="date-nav">
+          <button id="logPrev" type="button" aria-label="이전 날">‹</button>
+          <div class="d" id="logDateLabel">12월 6일 (일)</div>
+          <button id="logNext" type="button" aria-label="다음 날">›</button>
+        </div>
+        <div class="label"><b>오늘의 컨디션</b><span id="condNote"></span></div>
+        <div class="cond" id="condChips"></div>
+
+        <div class="label"><b>증상</b><span style="font-size:11.5px;color:#B9A9BC">여러 개 골라도 돼요</span></div>
+        <div class="chips" id="symChips"></div>
+
+        <div class="label"><b>기분</b><span style="font-size:11.5px;color:#B9A9BC">하나만 골라요</span></div>
+        <div class="chips" id="moodChips"></div>
+
+        <div class="label"><b>한 줄 메모</b></div>
+        <textarea id="logMemo" maxlength="80" placeholder="예) 오후에 배가 콕콕, 따뜻한 차 마심"></textarea>
+        <div class="save-note" id="saveNote">고른 즉시 저장돼요</div>
+        <div class="row2" style="margin-top:10px">
+          <button class="btn ghost sm" id="logClear" type="button">이 날 기록 지우기</button>
+          <button class="btn soft sm" id="logGoReport" type="button">리포트 보기</button>
+        </div>
+      </div>
+
+      <div class="card recent">
+        <div class="card-h"><h2>최근 기록</h2><span class="hint">탭하면 그 날로</span></div>
+        <div id="recentLogs"></div>
+      </div>
+    </section>
+
+    <!-- ───────── 리포트 ───────── -->
+    <section class="tab" id="tab-report">
+      <div class="card">
+        <div class="card-h"><h2>내 주기 요약</h2><span class="hint" id="reportAsOf"></span></div>
+        <div class="stats">
+          <div class="stat"><em>평균 주기</em><b id="statCycle">28<small>일</small></b><span class="n" id="statCycleNote">직접 설정</span></div>
+          <div class="stat"><em>다음 생리</em><b id="statDday">D-3</b><span class="n">예정일</span></div>
+          <div class="stat"><em>기록한 날</em><b id="statDays">0<small>일</small></b><span class="n">내 폰에만</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><h2>요즘 컨디션</h2><span class="hint">최근 30일</span></div>
+        <div class="bars" id="condBars"></div>
+        <div class="label" style="margin-top:14px"><b>자주 느낀 증상</b></div>
+        <div class="tops" id="symTop"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><h2>주기 흐름</h2><span class="hint">기록한 시작일 기준</span></div>
+        <div class="cycles" id="cycleList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><h2>리포트 카드</h2><span class="hint">1080×1350</span></div>
+        <div class="card-mode">
+          <label class="switch">
+            <input type="checkbox" id="hideDates">
+            <span class="tr"></span>
+            <span>날짜 숨긴 요약 무드 카드</span>
+          </label>
+        </div>
+        <div class="preview-wrap"><img id="cardPreview" alt="내 주기 리포트 카드 미리보기"></div>
+        <div class="card-actions">
+          <button class="btn ghost" id="saveCard" type="button">이미지로 저장</button>
+          <button class="btn main" id="shareCard" type="button">공유하기</button>
+        </div>
+        <p class="fine" style="margin-top:9px">날짜 숨김을 켜면 생리일·D-day 없이 무드와 증상만 담아요. 스토리에 올리기 편해요.</p>
+      </div>
+
+      <section class="shop">
+        <h3>기록하다가, 마음에 드는 게 있다면</h3>
+        <a href="https://blog.naver.com/dandan_beauty" target="_blank" rel="noopener">
+          <span class="ic">🌙</span>
+          <span class="tt"><b>달빛 파우치</b><em>예민한 날의 스킨케어, 같이 골라요</em></span>
+          <span class="ar">›</span>
+        </a>
+        <a href="https://www.latpeed.com/products/WmxTd" target="_blank" rel="noopener">
+          <span class="ic">📔</span>
+          <span class="tt"><b>2027 만년형 가계부·플래너 7종</b><em>5,000원 · 기록하는 습관 이어가기</em></span>
+          <span class="ar">›</span>
+        </a>
+      </section>
+    </section>
+
+    <!-- ───────── 설정 ───────── -->
+    <section class="tab" id="tab-set">
+      <div class="card">
+        <div class="card-h"><h2>내 주기 설정</h2><span class="hint" id="setCycleHint"></span></div>
+        <div class="field">
+          <label for="setStart">마지막 생리 시작일</label>
+          <div class="row"><input type="date" id="setStart"></div>
+        </div>
+        <div class="field">
+          <label>평균 주기</label>
+          <div class="stepper">
+            <button type="button" data-set="cycle" data-dir="-1">−</button>
+            <span class="val" id="setCycleV">28<small>일</small></span>
+            <button type="button" data-set="cycle" data-dir="1">＋</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>생리 기간</label>
+          <div class="stepper">
+            <button type="button" data-set="period" data-dir="-1">−</button>
+            <span class="val" id="setPeriodV">5<small>일</small></span>
+            <button type="button" data-set="period" data-dir="1">＋</button>
+          </div>
+        </div>
+        <button class="btn main" id="setSave" type="button">저장하기</button>
+        <button class="btn soft" id="setToday" type="button" style="margin-top:8px">🌙 오늘 생리 시작으로 기록</button>
+        <p class="fine" style="margin-top:9px">생리 시작일을 새로 기록하면, 최근 주기 기록으로 평균 주기를 다시 계산해요.<br>배란일은 다음 생리 예정일 14일 전으로 계산해요.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><h2>내 기록</h2></div>
+        <div class="row2">
+          <button class="btn ghost sm" id="exportBtn" type="button">기록 내보내기</button>
+          <button class="btn ghost sm" id="importLabel" type="button">기록 가져오기</button>
+        </div>
+        <input type="file" id="importFile" accept="application/json,.json" class="hide">
+        <button class="btn danger sm" id="resetBtn" type="button" style="width:100%;margin-top:8px">모든 기록 지우기</button>
+        <p class="fine" style="margin-top:9px">기록은 이 브라우저(localStorage)에만 있어요. 폰을 바꾸기 전에 내보내 두면 옮길 수 있어요.</p>
+      </div>
+
+      <div class="card">
+        <div class="note-box">
+          <b>이 앱은 의학적 진단이 아니에요.</b><br>
+          주기와 배란일은 입력한 날짜로 계산한 <b>예상</b>일 뿐이라 실제와 다를 수 있어요. 몸이 많이 불편하거나 생리가 불규칙하다면 꼭 병원에서 진료받아 주세요.
+        </div>
+        <p class="fine" style="margin-top:12px">광고 없음 · 회원가입 없음 · 기록은 서버로 보내지 않아요. 실명·이메일·연락처를 묻지 않아요.</p>
+      </div>
+
+      <p class="foot"><b>단단콩 · 달빛 주기수첩</b><br>내 몸의 리듬을 조용히 기록하는 작은 수첩</p>
+    </section>
+  </main>
+</div>
+
+<nav class="nav">
+  <button type="button" data-tab="cal" class="on"><span class="i">🗓</span>달력</button>
+  <button type="button" data-tab="log"><span class="i">🌤</span>오늘 기록</button>
+  <button type="button" data-tab="report"><span class="i">🌙</span>리포트</button>
+  <button type="button" data-tab="set"><span class="i">⚙️</span>설정</button>
+</nav>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ═══════════════════════════════════════════════════════
+   달빛 주기수첩 — 단단콩
+   모든 기록은 localStorage에만 저장됩니다.
+   ═══════════════════════════════════════════════════════ */
+(function(){
+'use strict';
+
+var KEY = 'dandanCycle.v1';
+var S = { lastStart:null, cycle:28, periodLen:5, starts:[], logs:{} };
+var today = new Date();
+today = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+
+var WEEK = ['일','월','화','수','목','금','토'];
+var SYMPTOMS = ['복통','두통','허리 통증','부종','피부 트러블','피로','식욕 변화','더부룩함','가슴 통증','불면','어지럼','변비·설사'];
+var MOODS = ['기분 좋음','평온','예민','짜증','울적','불안','뿌듯'];
+var CONDS = [
+  {k:'good', em:'🌤', t:'좋아요'},
+  {k:'soso', em:'☁️', t:'보통이에요'},
+  {k:'hard', em:'🌧', t:'힘들어요'}
+];
+var PHASE = {
+  period:    {n:'생리 기간', tag:'',      cls:'',     msg:'따뜻한 물, 따뜻한 배. 오늘은 푹 쉬어도 괜찮아요.'},
+  pms:       {n:'PMS 기간',  tag:'lav',   cls:'lav',  msg:'사소한 일에 예민해져도 괜찮아요. 초콜릿 한 조각 허락해요.'},
+  ovulation: {n:'배란일',    tag:'amber', cls:'amber',msg:'에너지가 올라오는 날이에요. 하고 싶던 일을 해봐요.'},
+  fertile:   {n:'가임기',    tag:'mint',  cls:'mint', msg:'몸이 조금 더 예민할 수 있어요. 무리하지 마요.'},
+  normal:    {n:'평온한 시기',tag:'',     cls:'',     msg:'평온한 시기예요. 지금의 컨디션을 남겨봐요.'}
+};
+
+/* ── 저장 ── */
+function load(){
+  try{
+    var raw = localStorage.getItem(KEY);
+    if(!raw) return;
+    var o = JSON.parse(raw);
+    if(o && typeof o === 'object'){
+      if(typeof o.lastStart === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(o.lastStart)) S.lastStart = o.lastStart;
+      if(o.cycle >= 15 && o.cycle <= 60) S.cycle = Math.round(o.cycle);
+      if(o.periodLen >= 1 && o.periodLen <= 12) S.periodLen = Math.round(o.periodLen);
+      if(Array.isArray(o.starts)) S.starts = o.starts.filter(function(s){ return /^\d{4}-\d{2}-\d{2}$/.test(s); }).sort();
+      if(o.logs && typeof o.logs === 'object') S.logs = o.logs;
+    }
+  }catch(e){}
+}
+function save(){
+  try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ toast('저장 공간이 부족해요'); }
+}
+
+/* ── 날짜 ── */
+function pad(n){ return (n<10?'0':'') + n; }
+function ymd(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+function parseYmd(s){
+  if(!s) return null;
+  var p = String(s).split('-');
+  if(p.length !== 3) return null;
+  var d = new Date(+p[0], +p[1]-1, +p[2]);
+  return isNaN(d.getTime()) ? null : d;
+}
+function addDays(d, n){ var x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate()+n); return x; }
+function diffDays(a, b){ return Math.round((new Date(b.getFullYear(),b.getMonth(),b.getDate()) - new Date(a.getFullYear(),a.getMonth(),a.getDate()))/86400000); }
+function fmtKr(d){ return (d.getMonth()+1)+'월 '+d.getDate()+'일 ('+WEEK[d.getDay()]+')'; }
+function fmtShort(d){ return (d.getMonth()+1)+'.'+pad(d.getDate()); }
+
+/* ── 주기 계산 ── */
+function cycleInfo(date){
+  if(!S.lastStart) return null;
+  var base = parseYmd(S.lastStart);
+  if(!base) return null;
+  var first = S.starts.length ? parseYmd(S.starts[0]) : base;
+  if(first && date < first) return null;
+  var C = S.cycle, P = S.periodLen;
+  var d = diffDays(base, date);
+  var cd = ((d % C) + C) % C;
+  var ov = C - 14;
+  var phase = 'normal';
+  if(cd < P) phase = 'period';
+  else if(cd === ov) phase = 'ovulation';
+  else if(cd >= ov - 5 && cd <= ov + 1) phase = 'fertile';
+  else if(cd >= C - 7) phase = 'pms';
+  return { d:d, cd:cd, phase:phase, predicted: d >= C, periodDay: cd < P ? cd + 1 : null };
+}
+
+function todayState(){
+  if(!S.lastStart) return null;
+  var base = parseYmd(S.lastStart);
+  var C = S.cycle, P = S.periodLen;
+  var dT = diffDays(base, today);
+  var cd = ((dT % C) + C) % C;
+  var next = addDays(base, (Math.floor(dT / C) + 1) * C);
+  var info = cycleInfo(today);
+  return {
+    cd: cd,
+    dday: diffDays(today, next),
+    nextStart: next,
+    inPeriod: dT >= 0 && cd < P,
+    periodDay: dT >= 0 && cd < P ? cd + 1 : 0,
+    phase: info ? info.phase : 'normal'
+  };
+}
+
+function avgCycle(){
+  if(S.starts.length < 2) return 0;
+  var s = S.starts.slice().sort();
+  var gaps = [];
+  for(var i = 1; i < s.length; i++){
+    var g = diffDays(parseYmd(s[i-1]), parseYmd(s[i]));
+    if(g >= 15 && g <= 60) gaps.push(g);
+  }
+  if(!gaps.length) return 0;
+  gaps = gaps.slice(-6);
+  var sum = 0; gaps.forEach(function(g){ sum += g; });
+  return Math.round(sum / gaps.length);
+}
+
+/* ── DOM 헬퍼 ── */
+function el(id){ return document.getElementById(id); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+
+var toastTimer = null;
+function toast(msg, good){
+  var t = el('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove('show'); }, good ? 2200 : 1900);
+}
+
+/* ── 상태 ── */
+var viewY, viewM;
+(function(){ var n = new Date(); viewY = n.getFullYear(); viewM = n.getMonth(); })();
+var selectedDate = ymd(today);
+var logDate = ymd(today);
+
+/* ═════════ 오늘 카드 ═════════ */
+function renderHero(){
+  var h = el('hero');
+  if(!S.lastStart){
+    h.innerHTML =
+      '<div class="today">' +
+        '<div class="eyebrow">' + (today.getMonth()+1) + '월 ' + today.getDate() + '일 ' + WEEK[today.getDay()] + '요일</div>' +
+        '<h1 class="hero-t serif">내 몸의 리듬을<br>조용히 기록해 볼까요?</h1>' +
+        '<p class="line">마지막 생리 시작일만 알려주면, 다음 생리·배란·가임기·PMS를 달력에 표시해 드려요.</p>' +
+      '</div>';
+    el('setupCard').classList.remove('hide');
+    return;
+  }
+  el('setupCard').classList.add('hide');
+  var st = todayState(), p = PHASE[st.phase] || PHASE.normal;
+  var big, bigCls = '', label;
+  if(st.inPeriod){
+    big = '생리 ' + st.periodDay + '일차';
+    bigCls = ' sm';
+    label = '생리 기간이에요';
+  }else{
+    big = 'D-' + st.dday;
+    label = '다음 생리 예정일까지';
+  }
+  var next = parseYmd(S.lastStart) && st.nextStart ? st.nextStart : null;
+  var ovu = next ? addDays(next, -14) : null;
+  h.innerHTML =
+    '<div class="today">' +
+      '<div class="eyebrow">' + (today.getMonth()+1) + '월 ' + today.getDate() + '일 ' + WEEK[today.getDay()] + '요일 · ' +
+        '<span class="phase-chip">' + p.n + '</span></div>' +
+      '<div class="dday"><b class="' + bigCls.trim() + '">' + big + '</b><span>' + label + '</span></div>' +
+      '<p class="line">' + p.msg + '</p>' +
+      '<div class="mini">' +
+        '<div class="m"><em>다음 생리</em><b class="rose">' + (next ? fmtShort(next) : '—') + '</b></div>' +
+        '<div class="m"><em>배란 예상</em><b class="mint">' + (ovu ? fmtShort(ovu) : '—') + '</b></div>' +
+        '<div class="m"><em>생리 기간</em><b class="lav">' + S.periodLen + '일</b></div>' +
+      '</div>' +
+    '</div>';
+}
+
+/* ═════════ 달력 ═════════ */
+function renderCalendar(){
+  el('monthLabel').textContent = viewY + '년 ' + (viewM+1) + '월';
+  var grid = el('calGrid');
+  var first = new Date(viewY, viewM, 1);
+  var startPad = first.getDay();
+  var daysInMonth = new Date(viewY, viewM+1, 0).getDate();
+  var prevDays = new Date(viewY, viewM, 0).getDate();
+  var html = '';
+  var total = Math.ceil((startPad + daysInMonth) / 7) * 7;
+  for(var i = 0; i < total; i++){
+    var dayNum, d, out = false;
+    if(i < startPad){
+      dayNum = prevDays - startPad + 1 + i;
+      d = new Date(viewY, viewM-1, dayNum); out = true;
+    }else if(i < startPad + daysInMonth){
+      dayNum = i - startPad + 1;
+      d = new Date(viewY, viewM, dayNum);
+    }else{
+      dayNum = i - startPad - daysInMonth + 1;
+      d = new Date(viewY, viewM+1, dayNum); out = true;
+    }
+    var key = ymd(d);
+    var cls = ['day'];
+    var info = out ? null : cycleInfo(d);
+    if(info){
+      cls.push(info.phase);
+      if(info.phase === 'period' && info.predicted) cls.push('pred');
+    }
+    if(out) cls.push('out');
+    if(key === ymd(today)) cls.push('is-today');
+    if(key === selectedDate) cls.push('sel');
+    html += '<button type="button" class="' + cls.join(' ') + '" data-date="' + key + '">' +
+              '<i>' + dayNum + '</i><span class="dot"></span></button>';
+  }
+  grid.innerHTML = html;
+}
+
+function phaseTag(info){
+  if(!info) return '';
+  var p = PHASE[info.phase] || PHASE.normal;
+  return '<span class="tag ' + p.tag + '">' + p.n + (info.phase === 'period' && info.predicted ? ' 예정' : '') + '</span>';
+}
+
+function renderDayDetail(){
+  var box = el('dayDetail');
+  var d = parseYmd(selectedDate);
+  if(!d){ box.innerHTML = ''; return; }
+  var info = cycleInfo(d);
+  var log = S.logs[selectedDate];
+  var parts = [];
+  if(log){
+    var cd = CONDS.filter(function(c){ return c.k === log.cond; })[0];
+    if(cd) parts.push(cd.em + ' ' + cd.t);
+    if(log.sym && log.sym.length) parts.push(log.sym.join(', '));
+    if(log.mood) parts.push('기분 ' + log.mood);
+    if(log.memo) parts.push('“' + log.memo + '”');
+  }
+  var isToday = selectedDate === ymd(today);
+  var canStart = diffDays(d, today) >= 0 && diffDays(d, today) <= 45;
+  box.innerHTML =
+    '<div class="dd-head">' + fmtKr(d) + phaseTag(info) + '</div>' +
+    '<div class="dd-body">' + (parts.length ? esc(parts.join(' · ')) : '<span class="none">아직 이 날의 기록이 없어요</span>') + '</div>' +
+    '<div class="dd-actions">' +
+      '<button class="btn soft sm" type="button" id="ddLog">' + (log ? '이 날 기록 고치기' : '이 날 기록하기') + '</button>' +
+      (canStart ? '<button class="btn ghost sm" type="button" id="ddStart">생리 시작일로 기록</button>' : '') +
+    '</div>';
+  var b1 = el('ddLog');
+  if(b1) b1.onclick = function(){ logDate = selectedDate; goTab('log'); renderLog(); };
+  var b2 = el('ddStart');
+  if(b2) b2.onclick = function(){ setPeriodStart(selectedDate); };
+}
+
+/* ═════════ 기록 ═════════ */
+function ensureLog(key){
+  if(!S.logs[key]) S.logs[key] = { cond:null, sym:[], mood:null, memo:'' };
+  var l = S.logs[key];
+  if(!Array.isArray(l.sym)) l.sym = [];
+  return l;
+}
+
+function renderLog(){
+  var d = parseYmd(logDate) || today;
+  el('logDateLabel').textContent = fmtKr(d) + (logDate === ymd(today) ? ' · 오늘' : '');
+  el('logNext').disabled = diffDays(d, today) <= 0;
+
+  var l = S.logs[logDate] || { cond:null, sym:[], mood:null, memo:'' };
+  var syms = Array.isArray(l.sym) ? l.sym : [];
+
+  el('condChips').innerHTML = CONDS.map(function(c){
+    return '<button type="button" class="chip' + (l.cond === c.k ? ' on' : '') + '" data-cond="' + c.k + '"><span class="em">' + c.em + '</span>' + c.t + '</button>';
+  }).join('');
+
+  el('symChips').innerHTML = SYMPTOMS.map(function(s){
+    return '<button type="button" class="chip' + (syms.indexOf(s) >= 0 ? ' on lav' : '') + '" data-sym="' + esc(s) + '">' + esc(s) + '</button>';
+  }).join('');
+
+  el('moodChips').innerHTML = MOODS.map(function(m){
+    return '<button type="button" class="chip' + (l.mood === m ? ' on mint' : '') + '" data-mood="' + esc(m) + '">' + esc(m) + '</button>';
+  }).join('');
+
+  el('logMemo').value = l.memo || '';
+  el('saveNote').textContent = (l.cond || syms.length || l.mood || l.memo) ? '이 날 기록이 저장되어 있어요' : '고른 즉시 저장돼요';
+
+  var info = cycleInfo(d);
+  el('condNote').textContent = info ? (PHASE[info.phase] || PHASE.normal).n : '';
+
+  renderRecent();
+}
+
+function renderRecent(){
+  var keys = Object.keys(S.logs).filter(function(k){
+    var l = S.logs[k];
+    return l && (l.cond || (l.sym && l.sym.length) || l.mood || l.memo);
+  }).sort().reverse().slice(0, 7);
+  var box = el('recentLogs');
+  if(!keys.length){ box.innerHTML = '<div class="empty">아직 기록이 없어요. 오늘부터 한 줄씩 남겨 봐요.</div>'; return; }
+  box.innerHTML = keys.map(function(k){
+    var l = S.logs[k], d = parseYmd(k);
+    var bits = [];
+    var c = CONDS.filter(function(x){ return x.k === l.cond; })[0];
+    if(c) bits.push(c.em);
+    if(l.sym && l.sym.length) bits.push(l.sym.slice(0,2).join('·') + (l.sym.length > 2 ? ' 외' : ''));
+    if(l.mood) bits.push(l.mood);
+    if(!bits.length && l.memo) bits.push(l.memo);
+    return '<button type="button" class="recent-item" data-open="' + k + '" style="border:0;background:none;width:100%;text-align:left;font-family:inherit;cursor:pointer">' +
+      '<span class="dt">' + (d.getMonth()+1) + '/' + pad(d.getDate()) + '</span><span class="tx">' + esc(bits.join(' · ')) + '</span></button>';
+  }).join('');
+  Array.prototype.forEach.call(box.querySelectorAll('[data-open]'), function(b){
+    b.onclick = function(){ logDate = b.getAttribute('data-open'); renderLog(); window.scrollTo({top:0,behavior:'smooth'}); };
+  });
+}
+
+/* ═════════ 리포트 ═════════ */
+function logEntries(sinceDays){
+  var out = [];
+  Object.keys(S.logs).forEach(function(k){
+    var l = S.logs[k]; if(!l) return;
+    if(!(l.cond || (l.sym && l.sym.length) || l.mood || l.memo)) return;
+    var d = parseYmd(k);
+    if(!d) return;
+    if(sinceDays && diffDays(d, today) > sinceDays) return;
+    if(sinceDays && diffDays(d, today) < 0) return;
+    out.push({ date:d, key:k, log:l });
+  });
+  return out.sort(function(a,b){ return a.date - b.date; });
+}
+
+function reportData(){
+  var recent = logEntries(30);
+  var condCount = { good:0, soso:0, hard:0 };
+  var symCount = {}, moodCount = {};
+  recent.forEach(function(e){
+    if(e.log.cond && condCount[e.log.cond] !== undefined) condCount[e.log.cond]++;
+    (e.log.sym || []).forEach(function(s){ symCount[s] = (symCount[s] || 0) + 1; });
+    if(e.log.mood) moodCount[e.log.mood] = (moodCount[e.log.mood] || 0) + 1;
+  });
+  var topSym = Object.keys(symCount).sort(function(a,b){ return symCount[b] - symCount[a]; }).slice(0, 3);
+  var topMood = Object.keys(moodCount).sort(function(a,b){ return moodCount[b] - moodCount[a]; })[0] || '';
+  return {
+    recent: recent,
+    condCount: condCount,
+    topSym: topSym.map(function(s){ return { n:s, c:symCount[s] }; }),
+    topMood: topMood,
+    total: Object.keys(S.logs).filter(function(k){
+      var l = S.logs[k]; return l && (l.cond || (l.sym && l.sym.length) || l.mood || l.memo);
+    }).length
+  };
+}
+
+function renderReport(){
+  var st = S.lastStart ? todayState() : null;
+  var avg = avgCycle();
+  el('statCycle').innerHTML = S.cycle + '<small>일</small>';
+  el('statCycleNote').textContent = avg ? '기록으로 ' + avg + '일' : '직접 설정';
+  if(st){
+    el('statDday').textContent = st.inPeriod ? ('생리 ' + st.periodDay + '일차') : ('D-' + st.dday);
+    el('statDday').style.fontSize = st.inPeriod ? '14px' : '';
+  }else{
+    el('statDday').textContent = '—';
+  }
+  var rd = reportData();
+  el('statDays').innerHTML = rd.total + '<small>일</small>';
+  el('reportAsOf').textContent = (today.getMonth()+1) + '월 ' + today.getDate() + '일 기준';
+
+  var maxC = Math.max(1, rd.condCount.good, rd.condCount.soso, rd.condCount.hard);
+  var rows = [
+    ['좋아요', rd.condCount.good], ['보통이에요', rd.condCount.soso], ['힘들어요', rd.condCount.hard]
+  ];
+  el('condBars').innerHTML = rows.map(function(r){
+    return '<div class="bar-row"><span>' + r[0] + '</span><span class="bar"><i style="width:' + Math.round(r[1]/maxC*100) + '%"></i></span><span class="c">' + r[1] + '</span></div>';
+  }).join('');
+
+  if(rd.topSym.length){
+    el('symTop').innerHTML = rd.topSym.map(function(s, i){
+      return '<span class="t' + (i === 0 ? ' rose' : '') + '">' + esc(s.n) + ' <b style="font-weight:400;opacity:.62">' + s.c + '</b></span>';
+    }).join('');
+  }else{
+    el('symTop').innerHTML = '<span class="t" style="background:#F6F0F6;color:#9C8B9F">아직 증상 기록이 없어요</span>';
+  }
+
+  var s = S.starts.slice().sort();
+  var items = [];
+  for(var i = 1; i < s.length; i++){
+    var a = parseYmd(s[i-1]), b = parseYmd(s[i]);
+    items.push({ from:a, to:b, len: diffDays(a,b) });
+  }
+  if(items.length){
+    el('cycleList').innerHTML = items.slice(-4).reverse().map(function(it){
+      return '<div class="c"><span>' + fmtShort(it.from) + ' → ' + fmtShort(it.to) + '</span><b>' + it.len + '일</b></div>';
+    }).join('');
+  }else{
+    el('cycleList').innerHTML = '<div class="empty">생리 시작일을 두 번 이상 기록하면 주기 흐름이 보여요</div>';
+  }
+
+  renderCardPreview();
+}
+
+/* ── 리포트 카드 (1080×1350) ── */
+var F_SERIF = '"Gowun Batang", serif';
+var F_SANS = '"Gowun Dodum", "Apple SD Gothic Neo", sans-serif';
+
+function roundRect(ctx, x, y, w, h, r){
+  ctx.beginPath();
+  ctx.moveTo(x+r, y);
+  ctx.arcTo(x+w, y, x+w, y+h, r);
+  ctx.arcTo(x+w, y+h, x, y+h, r);
+  ctx.arcTo(x, y+h, x, y, r);
+  ctx.arcTo(x, y, x+w, y, r);
+  ctx.closePath();
+}
+function wrapLines(ctx, text, maxW){
+  var words = String(text).split(' ');
+  var lines = [], cur = '';
+  for(var i = 0; i < words.length; i++){
+    var t = cur ? cur + ' ' + words[i] : words[i];
+    if(ctx.measureText(t).width > maxW && cur){ lines.push(cur); cur = words[i]; }
+    else cur = t;
+  }
+  if(cur) lines.push(cur);
+  return lines;
+}
+function bgGrad(ctx, W, H){
+  var g = ctx.createLinearGradient(0, 0, W, H);
+  g.addColorStop(0, '#FFFAF7'); g.addColorStop(.46, '#FFE9EF'); g.addColorStop(1, '#EFE7FF');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  var b = ctx.createRadialGradient(W*0.86, H*0.06, 0, W*0.86, H*0.06, W*0.75);
+  b.addColorStop(0, 'rgba(255,255,255,.9)'); b.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = b; ctx.fillRect(0, 0, W, H);
+}
+function drawBokeh(ctx, W, H){  var dots = [[0.10,0.17,10,.26],[0.90,0.10,13,.18],[0.16,0.90,11,.16],[0.93,0.84,15,.14],[0.52,0.04,7,.2]];
+  dots.forEach(function(d){
+    ctx.beginPath(); ctx.arc(W*d[0], H*d[1], d[2], 0, Math.PI*2);
+    ctx.fillStyle = 'rgba(240,121,140,' + d[3] + ')'; ctx.fill();
+  });
+}
+async function ensureFonts(){
+  if(document.fonts && document.fonts.load){
+    try{
+      await document.fonts.load('700 60px "Gowun Batang"');
+      await document.fonts.load('400 28px "Gowun Dodum"');
+      await document.fonts.ready;
+    }catch(e){}
+  }
+}
+
+function condIcon(ctx, kind, cx, cy){
+  ctx.save();
+  if(kind === 'sun'){
+    ctx.fillStyle = '#E9B36A';
+    ctx.beginPath(); ctx.arc(cx, cy, 11, 0, Math.PI*2); ctx.fill();
+    ctx.strokeStyle = 'rgba(233,179,106,.9)'; ctx.lineWidth = 2.4; ctx.lineCap = 'round';
+    for(var i = 0; i < 8; i++){
+      var a = i * Math.PI / 4;
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(a)*15, cy + Math.sin(a)*15);
+      ctx.lineTo(cx + Math.cos(a)*19.5, cy + Math.sin(a)*19.5);
+      ctx.stroke();
+    }
+  }else{
+    var col = kind === 'cloud' ? '#C6C0D4' : '#A9BED6';
+    ctx.fillStyle = col;
+    ctx.beginPath();
+    ctx.arc(cx - 9, cy + 3, 9, 0, Math.PI*2);
+    ctx.arc(cx + 5, cy - 3, 12, 0, Math.PI*2);
+    ctx.arc(cx + 15, cy + 4, 8, 0, Math.PI*2);
+    ctx.fill();
+    ctx.beginPath(); roundRect(ctx, cx - 16, cy + 3, 32, 9, 4); ctx.fill();
+    if(kind === 'rain'){
+      ctx.strokeStyle = '#9BB8D6'; ctx.lineWidth = 2.6; ctx.lineCap = 'round';
+      [-9, 0, 9].forEach(function(dx){
+        ctx.beginPath(); ctx.moveTo(cx + dx, cy + 18); ctx.lineTo(cx + dx - 2, cy + 25); ctx.stroke();
+      });
+    }
+  }
+  ctx.restore();
+}
+
+function makeCard(hidden){
+  var W = 1080, H = 1350;
+  var cv = document.createElement('canvas');
+  cv.width = W; cv.height = H;
+  var ctx = cv.getContext('2d');
+  var rd = reportData();
+  var st = S.lastStart ? todayState() : null;
+  bgGrad(ctx, W, H);
+  drawBokeh(ctx, W, H);
+
+  /* 프레임 */
+  ctx.save();
+  ctx.fillStyle = 'rgba(255,255,255,.46)';
+  roundRect(ctx, 44, 44, W-88, H-88, 46); ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,255,.92)'; ctx.lineWidth = 3; ctx.stroke();
+  ctx.restore();
+
+  /* 브랜드 */
+  ctx.save();
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = 'rgba(89,69,90,.6)';
+  ctx.font = '400 25px ' + F_SANS;
+  ctx.fillText('단단콩 · 달빛 주기수첩', W/2, 122);
+  ctx.restore();
+
+  /* 제목 */
+  ctx.save();
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#4A3350';
+  ctx.font = '700 58px ' + F_SERIF;
+  ctx.fillText(hidden ? '요즘의 나' : '나의 주기 리포트', W/2, 208);
+  ctx.fillStyle = 'rgba(124,103,128,.9)';
+  ctx.font = '400 26px ' + F_SANS;
+  var sub = hidden
+    ? ('최근 30일 · 기록 ' + rd.recent.length + '일')
+    : ((today.getMonth()+1) + '월 ' + today.getDate() + '일 · 최근 30일 기록 ' + rd.recent.length + '일');
+  ctx.fillText(sub, W/2, 268);
+  ctx.restore();
+
+  /* 중앙 패널 */
+  ctx.save();
+  ctx.fillStyle = 'rgba(255,255,255,.62)';
+  roundRect(ctx, 100, 322, W-200, 436, 42); ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,255,.95)'; ctx.lineWidth = 2.5; ctx.stroke();
+  ctx.restore();
+
+  ctx.save();
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  if(hidden){
+    ctx.fillStyle = '#D2687C';
+    ctx.font = '700 128px ' + F_SERIF;
+    ctx.fillText(S.cycle + '일', W/2, 500);
+    ctx.fillStyle = 'rgba(89,69,90,.72)';
+    ctx.font = '400 27px ' + F_SANS;
+    ctx.fillText('나의 평균 주기', W/2, 588);
+
+    var chip = rd.topMood ? ('요즘 자주 드는 기분 · ' + rd.topMood) : '요즘의 기록';
+    ctx.font = '400 26px ' + F_SANS;
+    var cw = ctx.measureText(chip).width + 68;
+    ctx.fillStyle = 'rgba(243,237,255,.96)';
+    roundRect(ctx, W/2 - cw/2, 638, cw, 62, 31); ctx.fill();
+    ctx.fillStyle = '#7B5CC4';
+    ctx.fillText(chip, W/2, 670);
+
+    ctx.fillStyle = 'rgba(156,139,159,.95)';
+    ctx.font = '400 23px ' + F_SANS;
+    ctx.fillText('날짜는 숨긴 요약 카드예요', W/2, 726);
+  }else{
+    ctx.fillStyle = '#D2687C';
+    if(st && st.inPeriod){
+      ctx.font = '700 96px ' + F_SERIF;
+      ctx.fillText('생리 ' + st.periodDay + '일차', W/2, 492);
+    }else if(st){
+      ctx.font = '700 150px ' + F_SERIF;
+      ctx.fillText('D-' + st.dday, W/2, 486);
+    }else{
+      ctx.font = '700 76px ' + F_SERIF;
+      ctx.fillText('기록을 시작해요', W/2, 492);
+    }
+    ctx.fillStyle = 'rgba(89,69,90,.72)';
+    ctx.font = '400 27px ' + F_SANS;
+    ctx.fillText(st && st.inPeriod ? '이번 생리 기간' : '다음 생리 예정일까지', W/2, 592);
+
+    var nextTxt = st ? (fmtShort(st.nextStart) + ' 예정') : '생리 시작일을 넣어 주세요';
+    ctx.fillStyle = 'rgba(156,139,159,.95)';
+    ctx.font = '400 24px ' + F_SANS;
+    ctx.fillText(nextTxt + ' · 평균 ' + S.cycle + '일 주기', W/2, 648);
+
+    ctx.font = '400 25px ' + F_SANS;
+    var chip2 = '지금은 ' + (PHASE[st ? st.phase : 'normal'] || PHASE.normal).n;
+    var cw2 = ctx.measureText(chip2).width + 62;
+    ctx.fillStyle = 'rgba(255,236,240,.95)';
+    roundRect(ctx, W/2 - cw2/2, 692, cw2, 54, 27); ctx.fill();
+    ctx.fillStyle = '#C0576C';
+    ctx.fillText(chip2, W/2, 720);
+  }
+  ctx.restore();
+
+  /* 증상 */
+  ctx.save();
+  ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = 'rgba(89,69,90,.86)';
+  ctx.font = '400 28px ' + F_SANS;
+  ctx.fillText('요즘 자주 느낀 것', 112, 826);
+  ctx.restore();
+
+  var tops = rd.topSym.slice(0, 3);
+  if(tops.length){
+    var x = 100, y = 872;
+    ctx.save();
+    ctx.font = '400 30px ' + F_SANS;
+    ctx.textBaseline = 'middle';
+    tops.forEach(function(s, i){
+      var txt = s.n;
+      var w = ctx.measureText(txt).width + 66;
+      if(x + w > W - 100){ x = 100; y += 78; }
+      ctx.fillStyle = i === 0 ? 'rgba(255,214,224,.96)' : 'rgba(243,237,255,.96)';
+      roundRect(ctx, x, y, w, 64, 32); ctx.fill();
+      ctx.fillStyle = i === 0 ? '#B84A63' : '#6B4CB0';
+      ctx.fillText(txt, x + 33, y + 34);
+      x += w + 14;
+    });
+    ctx.restore();
+  }else{
+    ctx.save();
+    ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = 'rgba(156,139,159,.9)';
+    ctx.font = '400 26px ' + F_SANS;
+    ctx.fillText('아직 증상 기록이 없어요', 102, 890);
+    ctx.restore();
+  }
+
+  /* 컨디션 분포 */
+  ctx.save();
+  ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = 'rgba(89,69,90,.86)';
+  ctx.font = '400 28px ' + F_SANS;
+  ctx.fillText('컨디션', 112, 1032);
+  ctx.restore();
+
+  var conds = [['sun', '좋아요', rd.condCount.good], ['cloud', '보통', rd.condCount.soso], ['rain', '힘들어요', rd.condCount.hard]];
+  ctx.save();
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  conds.forEach(function(c, i){
+    var cx = W/2 + (i-1) * 300;
+    ctx.fillStyle = 'rgba(255,255,255,.72)';
+    roundRect(ctx, cx - 132, 1072, 264, 116, 30); ctx.fill();
+    condIcon(ctx, c[0], cx - 78, 1130);
+    ctx.fillStyle = 'rgba(74,51,80,.9)';
+    ctx.font = '700 40px ' + F_SERIF;
+    ctx.fillText(c[2], cx + 26, 1116);
+    ctx.fillStyle = 'rgba(156,139,159,.95)';
+    ctx.font = '400 20px ' + F_SANS;
+    ctx.fillText(c[1], cx + 26, 1158);
+  });
+  ctx.restore();
+
+  /* 푸터 */
+  ctx.save();
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = 'rgba(156,139,159,.95)';
+  ctx.font = '400 24px ' + F_SANS;
+  ctx.fillText('dandankong95.github.io/dandan-cycle', W/2, 1240);
+  ctx.fillStyle = 'rgba(156,139,159,.72)';
+  ctx.font = '400 21px ' + F_SANS;
+  ctx.fillText('광고 없음 · 기록은 내 폰에만 · 의학적 진단이 아니에요', W/2, 1282);
+  ctx.restore();
+
+  return cv;
+}
+
+async function renderCardPreview(){
+  try{
+    await ensureFonts();
+    var cv = makeCard(el('hideDates').checked);
+    el('cardPreview').src = cv.toDataURL('image/png');
+  }catch(e){}
+}
+
+async function saveCanvas(cv, filename){
+  var blob = await new Promise(function(res){ cv.toBlob(res, 'image/png'); });
+  if(!blob){ toast('이미지를 만들지 못했어요'); return; }
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 6000);
+  toast('이미지를 저장했어요 · 사진첩에서 확인해요', true);
+}
+
+function cardText(hidden){
+  var rd = reportData(), st = S.lastStart ? todayState() : null;
+  if(hidden){
+    return '요즘의 나 🌙 평균 주기 ' + S.cycle + '일 · 기록 ' + rd.total + '일' +
+      (rd.topSym.length ? ' · 자주 느낀 건 ' + rd.topSym.map(function(s){ return s.n; }).join(', ') : '') +
+      '\n달빛 주기수첩';
+  }
+  return '나의 주기 리포트 🌙 평균 ' + S.cycle + '일 주기' +
+    (st ? (st.inPeriod ? ' · 지금 생리 ' + st.periodDay + '일차' : ' · 다음 생리 D-' + st.dday) : '') +
+    (rd.topSym.length ? ' · 요즘 자주 느낀 건 ' + rd.topSym.map(function(s){ return s.n; }).join(', ') : '') +
+    '\ndandankong95.github.io/dandan-cycle';
+}
+
+async function shareCanvas(cv, filename, text){
+  var blob = await new Promise(function(res){ cv.toBlob(res, 'image/png'); });
+  if(!blob){ toast('이미지를 만들지 못했어요'); return; }
+  var file = null;
+  try{ file = new File([blob], filename, { type:'image/png' }); }catch(e){}
+  if(file && navigator.canShare && navigator.canShare({ files:[file] })){
+    try{
+      await navigator.share({ files:[file], text:text });
+      toast('공유 창을 열었어요');
+      return;
+    }catch(e){
+      if(e && e.name === 'AbortError') return;
+    }
+  }
+  await saveCanvas(cv, filename);
+  copyText(text, '이미지를 저장했어요 · 문구도 복사했어요');
+}
+
+function copyText(txt, msg){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(function(){ toast(msg || '복사했어요', true); },
+      function(){ fallbackCopy(txt, msg); });
+  }else{
+    fallbackCopy(txt, msg);
+  }
+}
+function fallbackCopy(txt, msg){
+  var ta = document.createElement('textarea');
+  ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); toast(msg || '복사했어요', true); }
+  catch(e){ toast('복사가 안 돼요. 길게 눌러 복사해 주세요'); }
+  ta.remove();
+}
+
+/* ═════════ 설정 ═════════ */
+function renderSettings(){
+  var d = S.lastStart ? parseYmd(S.lastStart) : today;
+  el('setStart').value = ymd(d);
+  el('setStart').max = ymd(today);
+  if(!S.lastStart) el('setupStart').value = ymd(today);
+  el('setupStart').max = ymd(today);
+  el('setCycleV').innerHTML = S.cycle + '<small>일</small>';
+  el('setPeriodV').innerHTML = S.periodLen + '<small>일</small>';
+  el('setupCycleV').innerHTML = S.cycle + '<small>일</small>';
+  el('setupPeriodV').innerHTML = S.periodLen + '<small>일</small>';
+  var avg = avgCycle();
+  el('setCycleHint').textContent = avg ? ('최근 기록 ' + avg + '일') : '';
+}
+
+/* ═════════ 액션 ═════════ */
+function setPeriodStart(key){
+  var d = parseYmd(key);
+  if(!d){ return; }
+  if(diffDays(d, today) < -400){ toast('너무 오래된 날짜예요'); return; }
+  S.lastStart = key;
+  if(S.starts.indexOf(key) < 0) S.starts.push(key);
+  S.starts.sort();
+  var avg = avgCycle();
+  var auto = '';
+  if(avg){ S.cycle = avg; auto = ' · 평균 주기 ' + avg + '일로 다시 계산'; }
+  save();
+  selectedDate = key;
+  var dt = parseYmd(key);
+  viewY = dt.getFullYear(); viewM = dt.getMonth();
+  renderAll();
+  toast('생리 시작일을 ' + fmtKr(dt) + '로 기록했어요' + auto, true);
+}
+
+function isTodayView(){
+  var n = new Date();
+  return viewY === n.getFullYear() && viewM === n.getMonth();
+}
+
+function goTab(name){
+  Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(s){
+    s.classList.toggle('on', s.id === 'tab-' + name);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.nav button'), function(b){
+    b.classList.toggle('on', b.getAttribute('data-tab') === name);
+  });
+  if(name === 'log') renderLog();
+  if(name === 'report') renderReport();
+  if(name === 'set') renderSettings();
+  if(name === 'cal'){ renderHero(); renderCalendar(); renderDayDetail(); }
+  try{ history.replaceState(null, '', name === 'cal' ? location.pathname + location.search : '#' + name); }catch(e){}
+  window.scrollTo({ top:0, behavior:'smooth' });
+}
+
+function renderAll(){
+  renderHero();
+  renderCalendar();
+  renderDayDetail();
+  renderSettings();
+}
+
+/* ═════════ 이벤트 ═════════ */
+function init(){
+  load();
+
+  /* 탭 */
+  Array.prototype.forEach.call(document.querySelectorAll('.nav button'), function(b){
+    b.onclick = function(){ goTab(b.getAttribute('data-tab')); };
+  });
+
+  /* 달력 이동 */
+  el('prevM').onclick = function(){
+    viewM--; if(viewM < 0){ viewM = 11; viewY--; }
+    renderCalendar();
+  };
+  el('nextM').onclick = function(){
+    viewM++; if(viewM > 11){ viewM = 0; viewY++; }
+    renderCalendar();
+  };
+
+  /* 날짜 선택 */
+  el('calGrid').addEventListener('click', function(e){
+    var b = e.target.closest('.day');
+    if(!b) return;
+    var key = b.getAttribute('data-date');
+    if(selectedDate === key) return;
+    selectedDate = key;
+    renderCalendar();
+    renderDayDetail();
+  });
+
+  /* 생리 시작 */
+  el('quickPeriod').onclick = function(){
+    setPeriodStart(ymd(today));
+  };
+
+  /* 설정 스텝퍼 */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-step]'), function(b){
+    b.onclick = function(){
+      var which = b.getAttribute('data-step');
+      var dir = +b.getAttribute('data-dir');
+      if(which === 'cycle') S.cycle = Math.min(45, Math.max(21, S.cycle + dir));
+      else S.periodLen = Math.min(8, Math.max(2, S.periodLen + dir));
+      renderSettings();
+    };
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-set]'), function(b){
+    b.onclick = function(){
+      var which = b.getAttribute('data-set');
+      var dir = +b.getAttribute('data-dir');
+      if(which === 'cycle') S.cycle = Math.min(45, Math.max(21, S.cycle + dir));
+      else S.periodLen = Math.min(8, Math.max(2, S.periodLen + dir));
+      renderSettings();
+    };
+  });
+
+  /* 시작 카드 저장 */
+  el('setupSave').onclick = function(){
+    var v = el('setupStart').value;
+    if(!v){ toast('마지막 생리 시작일을 골라 주세요'); return; }
+    setPeriodStart(v);
+  };
+
+  /* 설정 저장 */
+  el('setSave').onclick = function(){
+    var v = el('setStart').value;
+    if(v){
+      if(diffDays(parseYmd(v), today) < -400){ toast('너무 오래된 날짜예요'); return; }
+      S.lastStart = v;
+      if(S.starts.indexOf(v) < 0){ S.starts.push(v); S.starts.sort(); }
+    }
+    save();
+    renderAll();
+    toast('설정을 저장했어요', true);
+  };
+  el('setToday').onclick = function(){ setPeriodStart(ymd(today)); };
+
+  /* 기록 — 컨디션 */
+  el('condChips').addEventListener('click', function(e){
+    var b = e.target.closest('[data-cond]');
+    if(!b) return;
+    var l = ensureLog(logDate);
+    var k = b.getAttribute('data-cond');
+    l.cond = (l.cond === k) ? null : k;
+    save(); renderLog(); renderDayDetail();
+    el('saveNote').textContent = '저장했어요 · 이 폰에만';
+  });
+
+  /* 기록 — 증상 */
+  el('symChips').addEventListener('click', function(e){
+    var b = e.target.closest('[data-sym]');
+    if(!b) return;
+    var l = ensureLog(logDate);
+    var s = b.getAttribute('data-sym');
+    var i = l.sym.indexOf(s);
+    if(i >= 0) l.sym.splice(i, 1); else l.sym.push(s);
+    save(); renderLog(); renderDayDetail();
+    el('saveNote').textContent = '저장했어요 · 이 폰에만';
+  });
+
+  /* 기록 — 기분 */
+  el('moodChips').addEventListener('click', function(e){
+    var b = e.target.closest('[data-mood]');
+    if(!b) return;
+    var l = ensureLog(logDate);
+    var m = b.getAttribute('data-mood');
+    l.mood = (l.mood === m) ? null : m;
+    save(); renderLog(); renderDayDetail();
+    el('saveNote').textContent = '저장했어요 · 이 폰에만';
+  });
+
+  /* 기록 — 메모 */
+  var memoTimer = null;
+  el('logMemo').addEventListener('input', function(){
+    var l = ensureLog(logDate);
+    l.memo = el('logMemo').value.slice(0, 80);
+    clearTimeout(memoTimer);
+    memoTimer = setTimeout(function(){
+      save(); renderDayDetail();
+      el('saveNote').textContent = '메모를 저장했어요';
+    }, 450);
+  });
+
+  /* 기록 — 지우기 */
+  el('logClear').onclick = function(){
+    if(!S.logs[logDate]){ toast('지울 기록이 없어요'); return; }
+    if(!confirm('이 날의 기록을 지울까요?')) return;
+    delete S.logs[logDate];
+    save(); renderLog(); renderDayDetail();
+    toast('이 날 기록을 지웠어요');
+  };
+
+  /* 기록 날짜 이동 */
+  el('logPrev').onclick = function(){
+    var d = addDays(parseYmd(logDate) || today, -1);
+    logDate = ymd(d); renderLog();
+  };
+  el('logNext').onclick = function(){
+    if(diffDays(parseYmd(logDate) || today, today) <= 0) return;
+    var d = addDays(parseYmd(logDate) || today, 1);
+    logDate = ymd(d); renderLog();
+  };
+  el('logGoReport').onclick = function(){ goTab('report'); };
+
+  /* 리포트 카드 */
+  var cardTimer = null;
+  el('hideDates').onchange = function(){
+    clearTimeout(cardTimer);
+    cardTimer = setTimeout(renderCardPreview, 60);
+  };
+  el('saveCard').onclick = async function(){
+    this.disabled = true;
+    try{
+      await ensureFonts();
+      var cv = makeCard(el('hideDates').checked);
+      await saveCanvas(cv, '달빛주기수첩_' + (el('hideDates').checked ? '무드' : '리포트') + '_' + ymd(today).replace(/-/g,'') + '.png');
+    }catch(e){ toast('이미지 저장에 실패했어요'); }
+    this.disabled = false;
+  };
+  el('shareCard').onclick = async function(){
+    this.disabled = true;
+    try{
+      await ensureFonts();
+      var hidden = el('hideDates').checked;
+      var cv = makeCard(hidden);
+      await shareCanvas(cv, '달빛주기수첩_' + (hidden ? '무드' : '리포트') + '.png', cardText(hidden));
+    }catch(e){ copyText(cardText(el('hideDates').checked)); }
+    this.disabled = false;
+  };
+
+  /* 내보내기 / 가져오기 */
+  el('exportBtn').onclick = function(){
+    var data = { app:'dandan-cycle', version:1, exportedAt: new Date().toISOString(), data: S };
+    var blob = new Blob([JSON.stringify(data, null, 2)], { type:'application/json' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = '달빛주기수첩_기록_' + ymd(today) + '.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 5000);
+    toast('기록 파일을 저장했어요', true);
+  };
+  el('importLabel').onclick = function(){ el('importFile').click(); };
+  el('importFile').onchange = function(){
+    var f = this.files && this.files[0];
+    if(!f) return;
+    var r = new FileReader();
+    r.onload = function(){
+      try{
+        var o = JSON.parse(r.result);
+        var d = o && o.data ? o.data : o;
+        if(!d || !d.lastStart) throw new Error('bad');
+        if(!confirm('지금 기록 위에 가져온 기록을 덮어쓸까요?')) return;
+        localStorage.setItem(KEY, JSON.stringify(d));
+        S = { lastStart:null, cycle:28, periodLen:5, starts:[], logs:{} };
+        load(); renderAll(); renderReport();
+        toast('기록을 가져왔어요', true);
+      }catch(e){ toast('이 파일은 기록 파일이 아니에요'); }
+    };
+    r.readAsText(f);
+    this.value = '';
+  };
+
+  /* 전체 삭제 */
+  el('resetBtn').onclick = function(){
+    if(!confirm('모든 기록을 지울까요? 되돌릴 수 없어요.')) return;
+    if(!confirm('정말 지울까요? 폰에 있는 기록만 지워져요.')) return;
+    S = { lastStart:null, cycle:28, periodLen:5, starts:[], logs:{} };
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    selectedDate = ymd(today); logDate = ymd(today);
+    renderAll(); renderReport();
+    toast('모든 기록을 지웠어요');
+  };
+
+  /* 링크 복사 */
+  el('shareAppBtn').onclick = function(){
+    var url = 'https://dandankong95.github.io/dandan-cycle/';
+    var txt = '달빛 주기수첩 🌙 생리 예정일·배란·가임기·PMS를 달력에 자동으로. 기록은 내 폰에만.\n' + url;
+    if(navigator.share){
+      navigator.share({ title:'달빛 주기수첩', text:txt, url:url }).catch(function(){});
+    }else{
+      copyText(txt);
+    }
+  };
+
+  /* PWA 설치 */
+  var deferred = null;
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault(); deferred = e;
+    el('installBtn').classList.add('show');
+  });
+  el('installBtn').onclick = function(){
+    if(!deferred){ toast('브라우저 메뉴에서 "홈 화면에 추가"를 눌러 주세요'); return; }
+    deferred.prompt();
+    deferred.userChoice.then(function(){ deferred = null; el('installBtn').classList.remove('show'); });
+  };
+  window.addEventListener('appinstalled', function(){ el('installBtn').classList.remove('show'); });
+
+  /* 서비스워커 */
+  if('serviceWorker' in navigator){
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('sw.js').catch(function(){});
+    });
+  }
+
+  /* 초기 렌더 */
+  renderAll();
+  renderLog();
+  renderReport();
+
+  var h = (location.hash || '').replace('#','');
+  if(h === 'log' || h === 'report' || h === 'set') goTab(h);
+
+  /* 날짜가 바뀌면 새로 그리기 */
+  setInterval(function(){
+    var n = new Date();
+    var nn = new Date(n.getFullYear(), n.getMonth(), n.getDate());
+    if(ymd(nn) !== ymd(today)){
+      today = nn; renderAll(); renderReport();
+    }
+  }, 60000);
+}
+
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+
+})();
+</script>
+</body>
+</html>
