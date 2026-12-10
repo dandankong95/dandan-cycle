@@ -36,4 +36,4 @@ GitHub Pages (`main` / root). `index.html`을 고쳐 `main`에 푸시하면 1~2�
 
 ## 만든 사람
 
-단단콩 · [달빛 파우치](https://blog.naver.com/dandan_beauty) · [단단콩의취향공방](https://marpple.shop/kr/dandankong_shop)
+단단콩 · [달빛 파우치](https://blog.naver.com/dandan_beauty) · [LUNEMOA 루네모아](https://marpple.shop/kr/lunemoa)
